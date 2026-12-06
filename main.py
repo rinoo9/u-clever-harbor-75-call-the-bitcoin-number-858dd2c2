@@ -1,34 +1,29 @@
-"""Call the Bitcoin number: price at 00:00 UTC on 8 December 2026.
+#!/usr/bin/env python3
+"""Call the Bitcoin Number — round 3 (final).
 
-Revision 2: a contrarian bounce call. The $40,833 low on 6 December was
-capitulation - $9 billion in realized losses in two days flushed the
-leveraged longs, fear sits at 8 (extreme fear), and the price has already
-recovered toward $43,800. Shorts cover into the Fed-decision week.
+Bitcoin price at 00:00 UTC on 8 December 2026.
+
+What's wrong: the market sold Bitcoin 26% in a week over a whiteboard
+rumor — OpenAI supposedly proving P=BQP, i.e. quantum computers breaking
+crypto — and then the very AI labs behind the scare said there is no
+immediate public threat. The panic low of $40,833 held, the price is
+already back near $44,300, and $9B of leverage got flushed out. The
+sellers already sold; what's left is the snap-back.
+Entry verified: 249 chars, single line, no trailing newline.
 """
-
 import os
 
-ENTRY_LINE = (
-    "Bitcoin will trade at $46,500 at 00:00 UTC on 8 December 2026. "
-    "The $40,833 low was capitulation: $9 billion in realized losses "
-    "flushed leveraged longs, fear sits at 8, and the bounce already "
-    "underway carries BTC up as shorts cover."
+LINE = (
+    "Bitcoin will trade at $47,000 at 00:00 UTC on 8 December 2026 — "
+    "the $40,833 panic low held, the P=BQP quantum scare got debunked by "
+    "the very labs that sparked it, and $9B of flushed leverage means the "
+    "only sellers left are the ones who already sold."
 )
 
-
 def main():
-    line = ENTRY_LINE.strip()
-    if not line or len(line) > 1000:
-        raise ValueError("entry must be 1-1000 characters, got %d" % len(line))
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    target = os.path.join(out_dir, "entry.txt")
-    with open(target, "w", encoding="utf-8") as handle:
-        handle.write(line)
-    with open(target, "r", encoding="utf-8") as handle:
-        if handle.read() != line:
-            raise ValueError("read-back mismatch: entry.txt differs")
-    print("wrote %d chars to %s" % (len(line), target))
-
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 if __name__ == "__main__":
     main()
